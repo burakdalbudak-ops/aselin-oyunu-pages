@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aselin Oyunu</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="game-root">
+      <canvas id="game-canvas" width="960" height="540"></canvas>
+      <div id="touch-controls" class="touch-controls">
+        <div class="touch-left">
+          <div id="stick-base" class="stick-base">
+            <div id="stick-thumb" class="stick-thumb"></div>
+          </div>
+        </div>
+        <div class="touch-right">
+          <button id="sparkle-btn" class="touch-btn">Parıltı</button>
+        </div>
+      </div>
+      <div id="start-screen" class="overlay visible">
+        <div class="overlay-card">
+          <div class="title">Aselin Oyunu</div>
+          <p class="subtitle">Aksesuarları topla, parıltınla rüzgarları uzaklaştır.</p>
+          <p class="howto">
+            Amaç: 8 aksesuar topla. Rüzgarlara çarpmadan kaç, Space ile parıltı göndererek
+            yakın rüzgarları dağıt. Farklı aksesuarlar farklı puan verir.
+          </p>
+          <p class="howto">
+            Dokunmatik kontrol: Sol alttaki joystick ile hareket et, sağdaki Parıltı
+            butonuna dokun.
+          </p>
+          <div class="menu-grid">
+            <div class="doll-card">
+              <div class="doll-label">Kıyafet Dolabı</div>
+              <div class="doll">
+                <div class="doll-hair"></div>
+                <div class="doll-head"></div>
+                <div class="doll-body"></div>
+                <div class="doll-skirt"></div>
+                <div class="doll-shoe left"></div>
+                <div class="doll-shoe right"></div>
+              </div>
+            </div>
+            <div class="pickers">
+            <div class="picker">
+              <div class="picker-title">Kıyafet</div>
+              <div class="picker-options" data-picker="outfit">
+                <button class="chip active" data-value="0" data-color="#ff4fa1">Günlük Pembe</button>
+                <button class="chip" data-value="1" data-color="#8b5cf6">Gece Şıklığı</button>
+                <button class="chip" data-value="2" data-color="#ffb84a">Sahil Stili</button>
+              </div>
+            </div>
+            <div class="picker">
+              <div class="picker-title">Tema</div>
+              <div class="picker-options" data-picker="theme">
+                <button class="chip active" data-value="0" data-color="#ff9ecb">Pembe Işıltı</button>
+                <button class="chip" data-value="1" data-color="#a5b4fc">Lavanta Gökyüzü</button>
+                <button class="chip" data-value="2" data-color="#fda4af">Günbatımı</button>
+              </div>
+            </div>
+            </div>
+          </div>
+          <div class="controls">
+            <div class="control-row"><span>Hareket</span><strong>WASD / Oklar</strong></div>
+            <div class="control-row"><span>Parıltı</span><strong>Space</strong></div>
+            <div class="control-row"><span>Tam ekran</span><strong>F</strong></div>
+            <div class="control-row"><span>Yeniden başlat</span><strong>R</strong></div>
+          </div>
+          <button id="start-btn" class="primary">Başla</button>
+          <div class="hint">Canın 0 olmadan önce 8 aksesuar topla.</div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
